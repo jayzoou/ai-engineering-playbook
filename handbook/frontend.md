@@ -134,6 +134,16 @@
 
 ### ⑤ 代码评审与提测
 
+需要独立验收时，把工单、待测版本和运行入口交给 [frontend-acceptance](../skills/frontend-acceptance/SKILL.md)。例如，A4 要核对晚到的请求能否改变当前结果，A2 要有两个账号实际访问的证据。只有一个账号时，A2 应记为 `BLOCKED`。
+
+```text
+$frontend-acceptance 按工单 A1–A7 独立验收当前分支的订单筛选页，先不要修代码。
+在浏览器中操作，逐项记录预期、实测、复现步骤和证据。区分模拟响应和真实联调。
+说明哪些必过项失败或受阻，给出整体结论。
+```
+
+可以先用[资料设置页](../examples/frontend-acceptance/README.md)练习。把验收报告交给 [qa-handoff](../skills/qa-handoff/SKILL.md) 起草提测单时，保留未通过和受阻的项目。
+
 ```text
 以审查者身份只读查看目标分支与当前分支的差异，独立对照工单和验收表。
 优先找导致用户看到错误结果、历史行为退化或权限边界变化的问题。

@@ -8,6 +8,7 @@
 | --- | --- |
 | 新项目怎么向 AI 交代上下文 | [接入指南](handbook/environment.md) · [项目约定示例](templates/agents/fullstack.md) |
 | 有设计稿，想让 Codex 完成功能 | [前端六阶段指令和验收表](handbook/frontend.md) |
+| 页面已实现，想独立核对交互、失败提示和窄屏布局 | [前端验收示例](examples/frontend-acceptance/README.md) · [报告模板](skills/frontend-acceptance/references/report-template.md) |
 | 要评审一个方案 | [技术方案模板](templates/technical-design.md) |
 | 从前端接手服务端开发 | [Node.js 与 Python 实操指南](handbook/backend.md) |
 | 修 Bug、重构或准备发布 | [按任务选择验证方法](workflows/maintenance.md) |
@@ -28,6 +29,7 @@
 | [technical-design](skills/technical-design/SKILL.md) | 追踪旧代码、权衡实现 |
 | [figma-implementation](skills/figma-implementation/SKILL.md) | 从设计映射到组件并走查 |
 | [development-self-test](skills/development-self-test/SKILL.md) | 按业务结果挑选测试 |
+| [frontend-acceptance](skills/frontend-acceptance/SKILL.md) | 在浏览器里独立复核前端需求，附复现证据和验收结论 |
 | [qa-handoff](skills/qa-handoff/SKILL.md) | 提测前区分证据和盲区 |
 
 先阅读内容。可以直接提供要用的 SKILL.md 路径，也可以用 Python 3.9+ 在本机按项目链接。默认预览，加 `--apply` 才在目标项目的 `.agents/skills` 建立指向本仓库的符号链接。已有同名文件会停止，不覆盖。链接仅适用于本机，请勿把机器相关的绝对链接提交给团队。本仓库内的相对链接随仓库一起维护。

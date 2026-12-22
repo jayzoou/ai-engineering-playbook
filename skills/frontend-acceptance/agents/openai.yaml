@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Acceptance"
+  short_description: "Verify frontend behavior with reproducible evidence"
+  default_prompt: "Use $frontend-acceptance to independently verify the requested frontend change and report evidence."
