@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info: {title: Order lab, version: '1.0'}
+paths:
+  /api/session:
+    get:
+      responses:
+        '200': {$ref: '#/components/responses/Actor'}
+        '401': {$ref: '#/components/responses/Error'}
+    post:
+      description: Local simulation only. Choose a fixture identity, never a production login.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Actor'}
+      responses:
+        '200': {$ref: '#/components/responses/Actor'}
+        '400': {$ref: '#/components/responses/Error'}
+    delete:
+      responses:
+        '204': {description: Signed out}
+  /api/orders:
+    get:
+      parameters:
+        - {in: query, name: status, schema: {$ref: '#/components/schemas/Status'}}
+        - {in: query, name: q, schema: {type: string, maxLength: 60}}
+        - {in: query, name: page, schema: {type: integer, minimum: 1, maximum: 9999, default: 1}}
+      responses:
+        '200':
+          description: Descending IDs, five per page, total before pagination
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+  /api/orders/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      responses:
+        '200': {$ref: '#/components/responses/Order'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /api/orders/{id}/cancel:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    post:
+      responses:
+        '200': {$ref: '#/components/responses/Order'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+components:
+  parameters:
+    Id: {in: path, name: id, required: true, schema: {type: integer, minimum: 1, maximum: 2147483647}}
+  schemas:
+    Actor:
+      type: object
+      required: [actor]
+      properties:
+        actor: {type: string, enum: [lin, zhou]}
+    Status: {type: string, enum: [pending, paid, cancelled]}
+    Order:
+      type: object
+      required: [id, item, cents, status, placed]
+      properties:
+        id: {type: integer}
+        item: {type: string}
+        cents: {type: integer}
+        status: {$ref: '#/components/schemas/Status'}
+        placed: {type: string, format: date}
+    Page:
+      type: object
+      required: [total, items]
+      properties:
+        total: {type: integer}
+        items: {type: array, maxItems: 5, items: {$ref: '#/components/schemas/Order'}}
+  responses:
+    Actor:
+      description: Current demo actor
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Actor'}
+    Order:
+      description: Order visible to actor
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Order'}
+    Error:
+      description: Invalid request, missing session, invisible order or state conflict
+      content:
+        application/json:
+          schema: {type: object, required: [error], properties: {error: {type: string}}}

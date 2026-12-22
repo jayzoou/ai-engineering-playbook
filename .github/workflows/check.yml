@@ -1,0 +1,37 @@
+name: Order lab (manual)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: playbook
+          POSTGRES_DB: orders_lab
+          POSTGRES_PASSWORD: ${{ github.run_id }}-ephemeral
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U playbook -d orders_lab"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGDATABASE: orders_lab
+      PGUSER: playbook
+      PGPASSWORD: ${{ github.run_id }}-ephemeral
+    defaults:
+      run:
+        working-directory: examples/order-management
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci && uv sync --frozen --python 3.13
+      - run: npx playwright install --with-deps chromium
+      - run: psql -X -f database/schema.sql
+      - run: node check.mjs
